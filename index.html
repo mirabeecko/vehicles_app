@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Správa vozového parku</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">Fleet hub</p>
+        <h1>Správa vozového parku</h1>
+        <p class="hero__subtitle">
+          Přehledná evidence, rychlé úpravy a okamžitý náhled nad stavem vozidel.
+        </p>
+        <div class="hero__actions">
+          <button id="addVehicle" class="btn btn--primary">Přidat vozidlo</button>
+          <button id="refresh" class="btn btn--ghost">Obnovit data</button>
+        </div>
+      </div>
+      <div class="hero__panel">
+        <div class="stat">
+          <span class="stat__label">Celkem vozidel</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Aktivní filtrování</span>
+          <strong id="filterCount">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat__label">Naposledy aktualizováno</span>
+          <strong id="lastSync">-</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="toolbar">
+        <label class="field">
+          <span>Hledat</span>
+          <input id="searchInput" type="search" placeholder="SPZ, VIN, značka..." />
+        </label>
+        <label class="field" id="statusFilterWrap">
+          <span>Stav</span>
+          <select id="statusFilter">
+            <option value="">Vše</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Sloupce formuláře</span>
+          <input id="fieldList" type="text" placeholder="např. plate, vin, make, model" />
+        </label>
+        <button id="saveFieldList" class="btn btn--ghost">Uložit sloupce</button>
+      </section>
+      <details class="column-chooser">
+        <summary>Výběr sloupců</summary>
+        <section class="toolbar" id="columnChooser"></section>
+      </details>
+
+      <section class="table-card">
+        <div class="table-card__header">
+          <h2>Seznam vozidel</h2>
+          <div class="table-card__actions">
+            <button id="viewToggle" class="btn btn--ghost">Přepnout pohled</button>
+          </div>
+        </div>
+        <div id="tableContainer" class="table-card__body"></div>
+      </section>
+
+      <section class="empty" id="emptyState">
+        <h3>Zatím bez dat</h3>
+        <p id="emptyMessage">
+          Tabulka je prázdná nebo se nepodařilo načíst data. Zkontrolujte připojení k Supabase
+          a zkuste přidat první záznam.
+        </p>
+        <button id="emptyAdd" class="btn btn--primary">Přidat první vozidlo</button>
+      </section>
+    </main>
+
+    <div class="modal" id="vehicleModal" aria-hidden="true">
+      <div class="modal__dialog">
+        <div class="modal__header">
+          <h3 id="modalTitle">Vozidlo</h3>
+          <button class="icon-btn" id="closeModal" aria-label="Zavřít">×</button>
+        </div>
+        <form id="vehicleForm" class="modal__body"></form>
+        <div class="modal__footer">
+          <button id="deleteVehicle" class="btn btn--danger">Smazat</button>
+          <div class="modal__footer-actions">
+            <button id="cancelModal" class="btn btn--ghost">Zrušit</button>
+            <button id="saveVehicle" class="btn btn--primary">Uložit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
